@@ -11,6 +11,10 @@ class TaskItem {
     this.isCompleted = false,
   });
 
+  void toggleDone() {
+    isCompleted = !isCompleted;
+  }
+
   TaskItem copyWith({int? id, String? title, bool? isCompleted}) {
     return TaskItem(
       id: id ?? this.id,
