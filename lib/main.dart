@@ -4,12 +4,7 @@ import 'package:taskora/model/task_provider.dart';
 import 'package:taskora/screens/tasks_screen.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => TaskProvider()..loadTasks(),
-      child: const Taskora(),
-    ),
-  );
+  runApp(const Taskora());
 }
 
 class Taskora extends StatelessWidget {
@@ -17,14 +12,17 @@ class Taskora extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData.dark().copyWith(
-        splashFactory: NoSplash.splashFactory,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius'),
+    return ChangeNotifierProvider(
+      create: (context) => TaskProvider()..loadTasks(),
+      child: MaterialApp(
+        theme: ThemeData.dark().copyWith(
+          splashFactory: NoSplash.splashFactory,
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius'),
+        ),
+        home: TasksScreen(),
       ),
-      home: TasksScreen(),
     );
   }
 }
