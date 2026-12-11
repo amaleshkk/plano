@@ -1,8 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:taskora/model/task_provider.dart';
 import 'package:taskora/screens/tasks_screen.dart';
 
 void main() {
-  runApp(const Taskora());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => TaskProvider()..loadTasks(),
+      child: const Taskora(),
+    ),
+  );
 }
 
 class Taskora extends StatelessWidget {

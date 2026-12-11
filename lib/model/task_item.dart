@@ -22,18 +22,18 @@ class TaskItem {
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'categoryId': categoryId,
+      'category_id': categoryId,
       'title': title,
-      'isCompleted': isCompleted ? 1 : 0,
+      'is_completed': isCompleted ? 1 : 0,
     };
   }
 
   factory TaskItem.fromMap(Map<String, dynamic> map) {
     return TaskItem(
       id: map['id'],
-      categoryId: map['categoryId'],
+      categoryId: map['category_id'],
       title: map['title'],
-      isCompleted: map['isCompleted'],
+      isCompleted: map['is_completed'] == 1,
     );
   }
 }
