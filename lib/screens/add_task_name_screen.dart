@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:taskora/model/task_provider.dart';
 
 class AddTaskScreen extends StatefulWidget {
   const AddTaskScreen({super.key, required this.onAddCategory});
@@ -73,11 +75,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 onPressed: () {
                   final categoryName = taskNameController.text.trim();
                   if (categoryName.isEmpty) return;
-
-                  widget.onAddCategory(categoryName);
-
+                  Provider.of<TaskProvider>(context, listen: false).addCategory(categoryName);
                   taskNameController.clear();
-
                   Navigator.of(context).pop();
                 },
                 child: const Text('Add', style: TextStyle(fontSize: 20.0)),
