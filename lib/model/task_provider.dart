@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:flutter/widgets.dart';
 import 'package:taskora/database/db_helper.dart';
 import 'package:taskora/model/task_category.dart';
@@ -13,8 +11,8 @@ class TaskProvider with ChangeNotifier {
     return _category.length;
   }
 
-  UnmodifiableListView<TaskCategory> get tasks {
-    return UnmodifiableListView(_category);
+  List<TaskCategory> get tasks {
+    return _category;
   }
 
   Future<void> loadTasks() async {
