@@ -28,6 +28,11 @@ class TaskProvider with ChangeNotifier {
     loadTasks();
   }
 
+  Future<void> updateCategory(TaskCategory t) async {
+    await _dbHelper.updateCategory(TaskCategory(id: t.id, title: t.title, tasks: t.tasks));
+    loadTasks();
+  }
+
   Future<void> deleteCategory(int id) async {
     await _dbHelper.deleteCategory(id);
     loadTasks();

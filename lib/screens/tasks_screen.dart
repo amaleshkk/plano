@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:taskora/model/task_provider.dart';
 import 'package:taskora/screens/add_task_name_screen.dart';
 import 'package:taskora/screens/task_detail_screen.dart';
+import 'package:taskora/screens/update_task_name_screen.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
@@ -60,6 +61,15 @@ class _TasksScreenState extends State<TasksScreen> {
                   },
                   onDoubleTap: () {
                     // todo: add edit task
+                    final category = categories[index];
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return Dialog(
+                          child: UpdateTaskNameScreen(taskCategory: category),
+                        );
+                      },
+                    );
                   },
                   onLongPress: () {
                     // todo: add delete task
