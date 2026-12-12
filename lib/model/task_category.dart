@@ -8,6 +8,14 @@ class TaskCategory {
   TaskCategory({this.id, required this.title, List<TaskItem>? tasks})
     : tasks = tasks ?? [];
 
+  TaskCategory copyWith({int? id, String? title, bool? isCompleted, List<TaskItem>? tasks}) {
+    return TaskCategory(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      tasks: tasks ?? this.tasks,
+    );
+  }
+
   Map<String, dynamic> toMap() {
     return {'id': id, 'title': title};
   }
