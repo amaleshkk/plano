@@ -27,26 +27,26 @@ class TaskProvider with ChangeNotifier {
 
   Future<void> addCategory(String title) async {
     await _dbHelper.insertCategory(TaskCategory(title: title));
-    await loadTasks();
+    loadTasks();
   }
 
   Future<void> deleteCategory(int id) async {
     await _dbHelper.deleteCategory(id);
-    await loadTasks();
+    loadTasks();
   }
 
   Future<void> addTask(int categoryId, String title) async {
     await _dbHelper.insertTask(TaskItem(categoryId: categoryId, title: title));
-    await loadTasks();
+    loadTasks();
   }
 
   Future<void> toggleTask(TaskItem task) async {
     await _dbHelper.updateTask(task.copyWith(isCompleted: !task.isCompleted));
-    await loadTasks();
+    loadTasks();
   }
 
   Future<void> deleteTask(int id) async {
     await _dbHelper.deleteTask(id);
-    await loadTasks();
+    loadTasks();
   }
 }

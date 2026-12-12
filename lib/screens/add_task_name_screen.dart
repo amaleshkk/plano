@@ -3,9 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:taskora/model/task_provider.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key, required this.onAddCategory});
-
-  final Function(String) onAddCategory;
+  const AddTaskScreen({super.key});
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();

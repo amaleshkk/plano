@@ -49,12 +49,12 @@ class DbHelper {
 
   Future<void> updateCategory(TaskCategory c) async {
     final db = await database;
-    db.update('categories', c.toMap(), where: 'id = ?', whereArgs: [c.id]);
+    await db.update('categories', c.toMap(), where: 'id = ?', whereArgs: [c.id]);
   }
 
   Future<void> deleteCategory(int id) async {
     final db = await database;
-    db.delete('categories', where: 'id = ?', whereArgs: [id]);
+    await db.delete('categories', where: 'id = ?', whereArgs: [id]);
   }
 
   // ---------- Tasks ----------
@@ -65,12 +65,12 @@ class DbHelper {
 
   Future<void> updateTask(TaskItem t) async {
     final db = await database;
-    db.update('tasks', t.toMap(), where: 'id = ?', whereArgs: [t.id]);
+    await db.update('tasks', t.toMap(), where: 'id = ?', whereArgs: [t.id]);
   }
 
   Future<void> deleteTask(int id) async {
     final db = await database;
-    db.delete('tasks', where: 'id = ?', whereArgs: [id]);
+    await db.delete('tasks', where: 'id = ?', whereArgs: [id]);
   }
 
   // ---------- Load everything ----------

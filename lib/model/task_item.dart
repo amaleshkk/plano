@@ -15,9 +15,10 @@ class TaskItem {
     isCompleted = !isCompleted;
   }
 
-  TaskItem copyWith({int? id, String? title, bool? isCompleted}) {
+  TaskItem copyWith({int? id, int? categoryId, String? title, bool? isCompleted}) {
     return TaskItem(
       id: id ?? this.id,
+      categoryId: categoryId ?? this.categoryId,
       title: title ?? this.title,
       isCompleted: isCompleted ?? this.isCompleted,
     );

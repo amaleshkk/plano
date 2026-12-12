@@ -12,15 +12,9 @@ class TasksScreen extends StatefulWidget {
 }
 
 class _TasksScreenState extends State<TasksScreen> {
-  void addCategory(String taskTitle) {
-    // setState(() {
-    //   categories.add(TaskCategory(title: taskTitle));
-    // });
-    // _categories.add(TaskCategory(title: taskTitle));
-  }
-
   @override
   Widget build(BuildContext context) {
+    final categories = context.watch<TaskProvider>().tasks;
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
@@ -46,7 +40,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     ),
                     child: ListTile(
                       title: Text(
-                        Provider.of<TaskProvider>(context).tasks[index].title,
+                        categories[index].title,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 20.0,
@@ -56,12 +50,11 @@ class _TasksScreenState extends State<TasksScreen> {
                     ),
                   ),
                   onTap: () {
+                    final category = categories[index];
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => TaskDetailScreen(
-                          taskCategory: Provider.of<TaskProvider>(context)
-                              .tasks[index],
-                        ),
+                        builder: (context) =>
+                            TaskDetailScreen(taskCategory: category,)
                       ),
                     );
                   },
@@ -77,7 +70,7 @@ class _TasksScreenState extends State<TasksScreen> {
             separatorBuilder: (context, index) {
               return const SizedBox(height: 6.0);
             },
-            itemCount: Provider.of<TaskProvider>(context).tasks.length,
+            itemCount: categories.length,
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -94,7 +87,7 @@ class _TasksScreenState extends State<TasksScreen> {
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
-                  child: AddTaskScreen(onAddCategory: addCategory),
+                  child: AddTaskScreen(),
                 ),
               ),
             );
