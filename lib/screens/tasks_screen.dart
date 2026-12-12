@@ -54,7 +54,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) =>
-                            TaskDetailScreen(taskCategory: category,)
+                            TaskDetailScreen(taskCategory: category),
                       ),
                     );
                   },
@@ -63,6 +63,9 @@ class _TasksScreenState extends State<TasksScreen> {
                   },
                   onLongPress: () {
                     // todo: add delete task
+                    final id = categories[index].id;
+                    if (id == null) return;
+                    context.read<TaskProvider>().deleteCategory(id);
                   },
                 ),
               );
