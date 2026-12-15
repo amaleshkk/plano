@@ -46,7 +46,7 @@ class TaskProvider with ChangeNotifier {
   }
 
   Future<void> deleteCategory(int id) async {
-    _category.indexWhere((c) => c.id == id);
+    _category.removeWhere((c) => c.id == id);
     notifyListeners();
 
     await _dbHelper.deleteCategory(id);
