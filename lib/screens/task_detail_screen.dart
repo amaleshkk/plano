@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:taskora/model/task_category.dart';
 import 'package:taskora/model/task_provider.dart';
 import 'package:taskora/screens/add_task_detail_screen.dart';
+import 'package:taskora/screens/update_task_detail_screen.dart';
 
 class TaskDetailScreen extends StatefulWidget {
   const TaskDetailScreen({super.key, required this.taskCategory});
@@ -38,36 +39,55 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                 final task = current.tasks[index];
                 return Padding(
                   padding: EdgeInsetsGeometry.symmetric(horizontal: 8.0),
-                  child: Container(
-                    decoration: BoxDecoration(),
-                    child: ListTile(
-                      enableFeedback: false,
-                      title: Text(
-                        task.title,
-                        style: TextStyle(
-                          fontSize: 20.0,
-                          decoration: task.isCompleted
-                              ? TextDecoration.lineThrough
-                              : TextDecoration.none,
-                          decorationThickness: 3.0,
+                  child: InkWell(
+                    child: Container(
+                      decoration: BoxDecoration(),
+                      child: ListTile(
+                        enableFeedback: false,
+                        title: Text(
+                          task.title,
+                          style: TextStyle(
+                            fontSize: 20.0,
+                            decoration: task.isCompleted
+                                ? TextDecoration.lineThrough
+                                : TextDecoration.none,
+                            decorationThickness: 3.0,
+                          ),
                         ),
+                        trailing: task.isCompleted
+                            ? Icon(
+                                Icons.check_circle,
+                                size: 25.0,
+                                color: Colors.green,
+                              )
+                            : Icon(
+                                Icons.circle_outlined,
+                                size: 25.0,
+                                color: Colors.red,
+                              ),
                       ),
-                      trailing: task.isCompleted
-                          ? Icon(
-                              Icons.check_circle,
-                              size: 25.0,
-                              color: Colors.green,
-                            )
-                          : Icon(
-                              Icons.circle_outlined,
-                              size: 25.0,
-                              color: Colors.red,
-                            ),
-                      onTap: () {
-                        // toggling task status
-                        context.read<TaskProvider>().toggleTask(task);
-                      },
                     ),
+                    onTap: () {
+                      // toggling task status
+                      context.read<TaskProvider>().toggleTask(task);
+                    },
+                    onDoubleTap: () {
+                      // edit task
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return Dialog(
+                            child: UpdateTaskDetailScreen(task: task),
+                          );
+                        },
+                      );
+                    },
+                    onLongPress: () {
+                      // delete task
+                      final id = task.id;
+                      if (id == null) return;
+                      context.read<TaskProvider>().deleteTask(id);
+                    },
                   ),
                 );
               },

@@ -69,13 +69,15 @@ class TaskProvider with ChangeNotifier {
   Future<void> updateTask(TaskItem task, String newTitle) async {
     if (task.id == null) return;
 
-    final category = _category.firstWhere((c) => c.id == task.id);
+    final category = _category.firstWhere((c) => c.id == task.categoryId);
 
     final index = category.tasks.indexWhere((t) => t.id == task.id);
     if (index == -1) return;
 
     final updatedTask = category.tasks[index].copyWith(title: newTitle);
+
     category.tasks[index] = updatedTask;
+    
     notifyListeners();
 
     await _dbHelper.updateTask(updatedTask);
