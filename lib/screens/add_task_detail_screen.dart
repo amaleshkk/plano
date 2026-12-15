@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:taskora/model/task_provider.dart';
 
 class AddTaskDetailScreen extends StatefulWidget {
-  const AddTaskDetailScreen({super.key, required this.onAddTask});
+  const AddTaskDetailScreen({super.key, required this.categoryId});
 
-  final Function(String task) onAddTask;
+  final int categoryId;
 
   @override
   State<AddTaskDetailScreen> createState() => _AddTaskDetailScreen();
@@ -73,12 +75,9 @@ class _AddTaskDetailScreen extends State<AddTaskDetailScreen> {
                 onPressed: () {
                   final taskName = taskNameController.text.trim();
                   if (taskName.isEmpty) return;
-
-                  // widget.onAddCategory(categoryName);
-                  widget.onAddTask(taskName);
-
+                  Provider.of<TaskProvider>(context, listen: false)
+                      .addTask(widget.categoryId, taskName);
                   taskNameController.clear();
-
                   Navigator.of(context).pop();
                 },
                 child: const Text('Save', style: TextStyle(fontSize: 20.0)),
