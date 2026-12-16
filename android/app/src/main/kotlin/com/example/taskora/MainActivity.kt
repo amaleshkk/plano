@@ -1,4 +1,4 @@
-package com.example.taskora
+package com.lumora.plano
 
 import io.flutter.embedding.android.FlutterActivity
 

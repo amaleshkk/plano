@@ -1,9 +1,9 @@
 import 'dart:collection';
 
 import 'package:flutter/widgets.dart';
-import 'package:taskora/database/db_helper.dart';
-import 'package:taskora/model/task_category.dart';
-import 'package:taskora/model/task_item.dart';
+import 'package:plano/database/db_helper.dart';
+import 'package:plano/model/task_category.dart';
+import 'package:plano/model/task_item.dart';
 
 class TaskProvider with ChangeNotifier {
   final List<TaskCategory> _category = [];

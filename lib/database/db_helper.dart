@@ -1,7 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:taskora/model/task_category.dart';
-import 'package:taskora/model/task_item.dart';
+import 'package:plano/model/task_category.dart';
+import 'package:plano/model/task_item.dart';
 
 class DbHelper {
   DbHelper._internal();

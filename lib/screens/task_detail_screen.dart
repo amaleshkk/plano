@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:taskora/model/task_category.dart';
-import 'package:taskora/model/task_provider.dart';
-import 'package:taskora/screens/add_task_detail_screen.dart';
-import 'package:taskora/screens/update_task_detail_screen.dart';
+import 'package:plano/model/task_category.dart';
+import 'package:plano/model/task_provider.dart';
+import 'package:plano/screens/add_task_detail_screen.dart';
+import 'package:plano/screens/update_task_detail_screen.dart';
 
 class TaskDetailScreen extends StatefulWidget {
   const TaskDetailScreen({super.key, required this.taskCategory});

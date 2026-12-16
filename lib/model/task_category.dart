@@ -1,4 +1,4 @@
-import 'package:taskora/model/task_item.dart';
+import 'package:plano/model/task_item.dart';
 
 class TaskCategory {
   final int? id;

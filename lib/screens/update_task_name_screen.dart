@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:taskora/model/task_category.dart';
-import 'package:taskora/model/task_provider.dart';
+import 'package:plano/model/task_category.dart';
+import 'package:plano/model/task_provider.dart';
 
 class UpdateTaskNameScreen extends StatefulWidget {
   const UpdateTaskNameScreen({super.key, required this.taskCategory});

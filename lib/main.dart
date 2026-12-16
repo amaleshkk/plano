@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:taskora/model/task_provider.dart';
-import 'package:taskora/screens/tasks_screen.dart';
+import 'package:plano/model/task_provider.dart';
+import 'package:plano/screens/tasks_screen.dart';
 
 void main() {
   runApp(const Taskora());
