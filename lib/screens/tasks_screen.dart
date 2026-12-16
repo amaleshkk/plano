@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:plano/constants/app_strings.dart';
 import 'package:plano/utils/app_snackbar.dart';
 import 'package:provider/provider.dart';
 import 'package:plano/model/task_provider.dart';
@@ -77,7 +78,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     final id = categories[index].id;
                     if (id == null) return;
                     context.read<TaskProvider>().deleteCategory(id);
-                    AppSnackbar.success(context, 'Taskname deleted successfully');
+                    AppSnackbar.success(context, AppStrings.taskNameDeleted);
                   },
                 ),
               );
