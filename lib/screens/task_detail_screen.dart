@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:plano/utils/app_snackbar.dart';
 import 'package:provider/provider.dart';
 import 'package:plano/model/task_category.dart';
 import 'package:plano/model/task_provider.dart';
@@ -87,6 +88,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                       final id = task.id;
                       if (id == null) return;
                       context.read<TaskProvider>().deleteTask(id);
+                      AppSnackbar.success(context, 'Task deleted successfully');
                     },
                   ),
                 );
