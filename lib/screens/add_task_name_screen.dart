@@ -34,7 +34,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Add Task',
+              'Add Taskname',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 35.0,
