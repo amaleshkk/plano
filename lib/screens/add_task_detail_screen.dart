@@ -80,7 +80,7 @@ class _AddTaskDetailScreen extends State<AddTaskDetailScreen> {
                   taskNameController.clear();
                   Navigator.of(context).pop();
                 },
-                child: const Text('Save', style: TextStyle(fontSize: 20.0)),
+                child: const Text('Add', style: TextStyle(fontSize: 20.0)),
               ),
             ),
             const SizedBox(height: 8.0),
