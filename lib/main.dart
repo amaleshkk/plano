@@ -4,11 +4,11 @@ import 'package:plano/model/task_provider.dart';
 import 'package:plano/screens/tasks_screen.dart';
 
 void main() {
-  runApp(const Taskora());
+  runApp(const Plano());
 }
 
-class Taskora extends StatelessWidget {
-  const Taskora({super.key});
+class Plano extends StatelessWidget {
+  const Plano({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class Taskora extends StatelessWidget {
           highlightColor: Colors.transparent,
           textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius'),
         ),
-        home: TasksScreen(),
+        home: TasksScreen()
       ),
     );
   }
