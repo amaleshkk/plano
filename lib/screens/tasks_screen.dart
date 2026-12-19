@@ -27,6 +27,17 @@ class _TasksScreenState extends State<TasksScreen> {
             'My tasks',
             style: TextStyle(fontFamily: 'Delius', fontSize: 30.0),
           ),
+          actions: [
+            IconButton(
+              tooltip: 'Settings',
+              onPressed: () {},
+              icon: Icon(
+                Icons.settings_outlined,
+                size: 28.0,
+                color: Color(0xFF464B71),
+              ),
+            ),
+          ],
         ),
         body: Padding(
           // padding: const EdgeInsets.all(8.0),
