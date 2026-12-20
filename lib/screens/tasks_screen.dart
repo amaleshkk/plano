@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plano/constants/app_strings.dart';
+import 'package:plano/screens/settings_screen.dart';
 import 'package:plano/utils/app_snackbar.dart';
 import 'package:provider/provider.dart';
 import 'package:plano/model/task_provider.dart';
@@ -30,7 +31,12 @@ class _TasksScreenState extends State<TasksScreen> {
           actions: [
             IconButton(
               tooltip: 'Settings',
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                );
+              },
               icon: Icon(
                 Icons.settings_outlined,
                 size: 28.0,
@@ -40,7 +46,6 @@ class _TasksScreenState extends State<TasksScreen> {
           ],
         ),
         body: Padding(
-          // padding: const EdgeInsets.all(8.0),
           padding: const EdgeInsetsGeometry.fromLTRB(0.0, 5.0, 0.0, 0.0),
           child: ListView.separated(
             itemBuilder: (context, index) {
@@ -73,7 +78,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     );
                   },
                   onDoubleTap: () {
-                    // todo: add edit task
+                    // edit task screen
                     final category = categories[index];
                     showDialog(
                       context: context,
@@ -85,7 +90,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     );
                   },
                   onLongPress: () {
-                    // todo: add delete task
+                    // delete task
                     final id = categories[index].id;
                     if (id == null) return;
                     context.read<TaskProvider>().deleteCategory(id);
@@ -105,7 +110,7 @@ class _TasksScreenState extends State<TasksScreen> {
           backgroundColor: Color(0xFF464B71),
           shape: CircleBorder(),
           onPressed: () {
-            // todo: implement new task name adding screen
+            // new task name adding screen
             showModalBottomSheet(
               context: context,
               isScrollControlled: true,

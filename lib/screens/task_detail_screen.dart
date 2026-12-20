@@ -107,7 +107,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
         backgroundColor: Color(0xFF004D61),
         shape: CircleBorder(),
         onPressed: () {
-          // todo: implement new task name adding screen
+          // task name adding screen
           showModalBottomSheet(
             context: context,
             isScrollControlled: true,
