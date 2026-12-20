@@ -44,7 +44,7 @@ class _UpdateTaskNameScreen extends State<UpdateTaskNameScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Edit Task',
+              'Edit Taskname',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 35.0,

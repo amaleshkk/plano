@@ -74,14 +74,17 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                       context.read<TaskProvider>().toggleTask(task);
                     },
                     onDoubleTap: () {
-                      // edit task
-                      showDialog(
+                      showModalBottomSheet(
                         context: context,
-                        builder: (context) {
-                          return Dialog(
+                        isScrollControlled: true,
+                        builder: (context) => SingleChildScrollView(
+                          child: Container(
+                            padding: EdgeInsets.only(
+                              bottom: MediaQuery.of(context).viewInsets.bottom,
+                            ),
                             child: UpdateTaskDetailScreen(task: task),
-                          );
-                        },
+                          ),
+                        ),
                       );
                     },
                     onLongPress: () {

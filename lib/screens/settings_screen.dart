@@ -50,7 +50,9 @@ class SettingsScreen extends StatelessWidget {
                     size: 40,
                   ),
                 ),
+
                 SizedBox(width: 16),
+
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -65,6 +67,7 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+
           const SizedBox(height: 30.0),
 
           _sectionTitle(

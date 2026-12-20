@@ -34,7 +34,9 @@ class _TasksScreenState extends State<TasksScreen> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                  MaterialPageRoute(
+                    builder: (context) => const SettingsScreen(),
+                  ),
                 );
               },
               icon: Icon(
@@ -80,13 +82,17 @@ class _TasksScreenState extends State<TasksScreen> {
                   onDoubleTap: () {
                     // edit task screen
                     final category = categories[index];
-                    showDialog(
+                    showModalBottomSheet(
                       context: context,
-                      builder: (context) {
-                        return Dialog(
+                      isScrollControlled: true,
+                      builder: (context) => SingleChildScrollView(
+                        child: Container(
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).viewInsets.bottom,
+                          ),
                           child: UpdateTaskNameScreen(taskCategory: category),
-                        );
-                      },
+                        ),
+                      ),
                     );
                   },
                   onLongPress: () {
