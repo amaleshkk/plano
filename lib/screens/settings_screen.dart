@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:plano/providers/settings_provider.dart';
+import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -6,16 +8,19 @@ class SettingsScreen extends StatelessWidget {
   static const Color primaryColor = Color(0xFF222222);
   static const Color backgroundColor = Color(0xFF111111);
 
-  static const List<String> availableFonts = ['Delius', 'Robot'];
-
-  String getFontSizeLabel(double size) {
-    if (size <= 0.9) return 'small';
-    if (size >= 1.1) return 'large';
-    return 'medium';
-  }
+  static const List<String> availableFonts = [
+    'Delius',
+    'DotMatrix',
+    'Roboto',
+    'Fredoka',
+    'Pacifico',
+    'ZenDots',
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<SettingsProvider>();
+
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(
@@ -84,71 +89,59 @@ class SettingsScreen extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Row(
+                    crossAxisAlignment: .center,
+                    mainAxisAlignment: .spaceEvenly,
                     children: [
-                      Row(children: [_leadingIcon(Icons.format_size_rounded)]),
+                      Row(
+                        children: [
+                          _leadingIcon(Icons.font_download_rounded),
+                          const SizedBox(width: 12.0),
+                          Text(
+                            'Font',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(width: 12.0),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            Text(
-                              'Font Size',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 15.0,
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            return DropdownButtonFormField<String>(
+                              initialValue: settings.fontFamily,
+                              isExpanded: true,
+                              menuMaxHeight: constraints.maxWidth,
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: backgroundColor,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  borderSide: .none,
+                                ),
                               ),
-                            ),
-                            Text(
-                              'Adjust text size',
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ],
+                              items: availableFonts.map((font) {
+                                return DropdownMenuItem<String>(
+                                  value: font,
+                                  child: Text(
+                                    font,
+                                    style: TextStyle(fontFamily: font),
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
+                                if (value != null) {
+                                  context
+                                      .read<SettingsProvider>()
+                                      .updateFontFamily(value);
+                                }
+                              },
+                            );
+                          },
                         ),
                       ),
-                    ],
-                  ),
-                  // const SizedBox(height: 5.0),
-                  Row(
-                    children: [
-                      const SizedBox(width: 50.0),
-                      const Text(
-                        'A',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          thumbShape: RoundSliderThumbShape(
-                            enabledThumbRadius: 10.0,
-                          ),
-                          overlayShape: RoundSliderOverlayShape(
-                            overlayRadius: 24.0,
-                          ),
-                          thumbColor: Color(0xFF004D61),
-                          activeTrackColor: Color(0xFF464B71),
-                          inactiveTrackColor: Color(0xFF8D8E90),
-                        ),
-                        child: Slider(
-                          value: 1.0,
-                          min: 0.9,
-                          max: 1.1,
-                          divisions: 2,
-                          inactiveColor: Color(0xFF8D8E90),
-                          onChanged: (double newValue) {},
-                        ),
-                      ),
-                      const Text(
-                        'A',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      const SizedBox(width: 12.0),
                     ],
                   ),
                 ],

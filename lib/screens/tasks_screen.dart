@@ -26,7 +26,7 @@ class _TasksScreenState extends State<TasksScreen> {
           centerTitle: true,
           title: Text(
             'My tasks',
-            style: TextStyle(fontFamily: 'Delius', fontSize: 30.0),
+            style: TextStyle(fontSize: 30.0),
           ),
           actions: [
             IconButton(

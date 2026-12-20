@@ -14,6 +14,7 @@ dependencies:
   material_ui: ^1.11.1
   path: ^1.9.1
   provider: ^6.1.5
+  shared_preferences: ^2.5.6
   sqflite: ^2.4.6
   
 dev_dependencies:
@@ -38,3 +39,18 @@ flutter:
     - family: Delius
       fonts:
         - asset: assets/fonts/Delius-Regular.ttf
+    - family: DotMatrix
+      fonts:
+        - asset: assets/fonts/Dot-Matrix.ttf
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka_Condensed-Regular.ttf
+    - family: Pacifico
+      fonts:
+        - asset: assets/fonts/Pacifico-Regular.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto_Condensed-Regular.ttf
+    - family: ZenDots
+      fonts:
+        - asset: assets/fonts/ZenDots-Regular.ttf

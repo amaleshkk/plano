@@ -1,12 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsProvider extends ChangeNotifier {
-  double _fontScale = 1.0;
+  String _fontFamily = "Delius";
 
-  double get fontScale => _fontScale;
+  String get fontFamily => _fontFamily;
 
-  void updateFontScale(double value) {
-    _fontScale = value;
+  Future<void> updateFontFamily(String value) async {
+    _fontFamily = value;
+    notifyListeners();
+    (await SharedPreferences.getInstance()).setString('fontFamily', value);
+  }
+
+  Future<void> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    _fontFamily = prefs.getString('fontFamily') ?? _fontFamily;
     notifyListeners();
   }
 }

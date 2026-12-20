@@ -53,7 +53,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                             decoration: task.isCompleted
                                 ? TextDecoration.lineThrough
                                 : TextDecoration.none,
-                            decorationThickness: 3.0,
+                            decorationThickness: 2.0,
                           ),
                         ),
                         trailing: task.isCompleted

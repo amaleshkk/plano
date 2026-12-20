@@ -4,8 +4,12 @@ import 'package:provider/provider.dart';
 import 'package:plano/providers/task_provider.dart';
 import 'package:plano/screens/tasks_screen.dart';
 
-void main() {
-  runApp(const Plano());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final settings = SettingsProvider();
+  await settings.load();
+  runApp(ChangeNotifierProvider.value(value: settings, child: const Plano()));
 }
 
 class Plano extends StatelessWidget {
@@ -29,8 +33,9 @@ class Plano extends StatelessWidget {
               splashFactory: NoSplash.splashFactory,
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Delius',
-              fontSizeFactor: settings.fontScale),
+              textTheme: ThemeData.dark().textTheme.apply(
+                fontFamily: settings.fontFamily,
+              ),
             ),
             home: TasksScreen(),
           );
