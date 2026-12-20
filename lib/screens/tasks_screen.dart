@@ -3,7 +3,7 @@ import 'package:plano/constants/app_strings.dart';
 import 'package:plano/screens/settings_screen.dart';
 import 'package:plano/utils/app_snackbar.dart';
 import 'package:provider/provider.dart';
-import 'package:plano/model/task_provider.dart';
+import 'package:plano/providers/task_provider.dart';
 import 'package:plano/screens/add_task_name_screen.dart';
 import 'package:plano/screens/task_detail_screen.dart';
 import 'package:plano/screens/update_task_name_screen.dart';

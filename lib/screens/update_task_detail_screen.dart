@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:plano/model/task_item.dart';
-import 'package:plano/model/task_provider.dart';
+import 'package:plano/providers/task_provider.dart';
 
 class UpdateTaskDetailScreen extends StatefulWidget {
   const UpdateTaskDetailScreen({super.key, required this.task});
