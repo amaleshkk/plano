@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plano/providers/settings_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -9,12 +10,12 @@ class SettingsScreen extends StatelessWidget {
   static const Color backgroundColor = Color(0xFF111111);
 
   static const List<String> availableFonts = [
+    'ZenDots',
     'Delius',
     'DotMatrix',
     'Roboto',
     'Fredoka',
     'Pacifico',
-    'ZenDots',
   ];
 
   @override
@@ -156,16 +157,25 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 12.0),
 
           _settingsCard(
-            child: ListTile(
-              // leading: _leadingIcon(Icons.apps_rounded),
-              title: const Text(
-                'Plano',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 22.0),
-              ),
-              subtitle: Column(
-                crossAxisAlignment: .start,
-                children: [Text('Version 1.0.0')],
-              ),
+            child: FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                final version = snapshot.hasData
+                    ? snapshot.data!.version
+                    : '...';
+
+                return ListTile(
+                  // leading: _leadingIcon(Icons.apps_rounded),
+                  title: const Text(
+                    'Plano',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 22.0,
+                    ),
+                  ),
+                  subtitle: Text('Version: $version'),
+                );
+              },
             ),
           ),
         ],
