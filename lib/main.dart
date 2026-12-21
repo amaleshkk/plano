@@ -9,11 +9,14 @@ Future<void> main() async {
 
   final settings = SettingsProvider();
   await settings.load();
-  runApp(ChangeNotifierProvider.value(value: settings, child: const Plano()));
+
+  runApp( Plano(settings: settings,));
 }
 
 class Plano extends StatelessWidget {
-  const Plano({super.key});
+  const Plano({super.key, required this.settings});
+
+  final SettingsProvider settings;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +25,7 @@ class Plano extends StatelessWidget {
         ChangeNotifierProvider<TaskProvider>(
           create: (context) => TaskProvider()..loadTasks(),
         ),
-        ChangeNotifierProvider<SettingsProvider>(
-          create: (context) => SettingsProvider(),
-        ),
+        ChangeNotifierProvider<SettingsProvider>.value(value: settings),
       ],
       child: Consumer<SettingsProvider>(
         builder: (context, settings, child) {
